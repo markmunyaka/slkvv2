@@ -75,6 +75,7 @@ model User {
   shortenedUrls       ShortenedUrl[]
   storeOrders         StoreOrder[]
   walletTransactions  WalletTransaction[]
+  passwordResets      PasswordReset[]
 }
 
 model File {
@@ -434,6 +435,24 @@ model RdpProduct {
   updatedAt   DateTime @updatedAt
 }
 
+model SoftwareProduct {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique   // "numgen-pro", "email-toolkit", "direct-mailer"
+  description String
+  price       Float
+  priceUnit   String   @default("onetime")  // "onetime" | "monthly" | "yearly"
+  features    String   // JSON array stored as string
+  useCases    String   // JSON array stored as string
+  requirements String  // JSON array stored as string
+  badges      String   // JSON array stored as string
+  icon        String   @default("📱")
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model CpanelProduct {
   id            String   @id @default(cuid())
   name          String
@@ -459,7 +478,7 @@ model StoreOrder {
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  productType String   // "rdp" | "cpanel"
+  productType String   // "rdp" | "cpanel" | "numgen-pro" | "email-toolkit"
   productId   String
   productName String
   productSpecs String?
@@ -540,4 +559,18 @@ model WalletTransaction {
   @@index([userId])
   @@index([userId, createdAt])
   @@index([type])
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
 }

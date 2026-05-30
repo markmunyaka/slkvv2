@@ -49,6 +49,10 @@ function getLocalUsers(): AdminUser[] {
       isSubscribed: false,
       subscriptionPlan: null,
       fileCount: 0,
+      violationReason: null,
+      frozenAt: null,
+      bannedAt: null,
+      lastLoginAt: null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }));

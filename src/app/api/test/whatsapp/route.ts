@@ -79,7 +79,6 @@ export async function GET() {
   const status = getWhatsAppAlertStatus();
 
   return NextResponse.json({
-    configured,
     ...status,
     message: configured
       ? 'WhatsApp alerts are properly configured'

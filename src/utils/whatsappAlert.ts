@@ -1,4 +1,4 @@
-import * as twilio from 'twilio';
+import twilio from 'twilio';
 
 interface WhatsAppAlertConfig {
   accountSid: string;
@@ -7,7 +7,7 @@ interface WhatsAppAlertConfig {
   toNumber: string;
 }
 
-let twilioClient: ReturnType<typeof twilio.Twilio> | null = null;
+let twilioClient: twilio.Twilio | null = null;
 let alertConfig: WhatsAppAlertConfig | null = null;
 
 /**
@@ -34,7 +34,7 @@ export function initializeWhatsAppAlert(): void {
     toNumber,
   };
 
-  twilioClient = twilio.Twilio(accountSid, authToken);
+  twilioClient = twilio(accountSid, authToken);
   console.log('✓ WhatsApp Alert system initialized');
 }
 

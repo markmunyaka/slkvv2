@@ -45,13 +45,15 @@ interface FileListItem {
 }
 
 interface UserWithFiles {
-  id: string;
-  name: string;
-  email: string;
-  createdAt: string;
-  credits: number;
-  role: string;
-  status: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    createdAt: string;
+    credits: number;
+    role: string;
+    status: string;
+  };
   files: FileListItem[];
   pagination: {
     page: number;

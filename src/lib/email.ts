@@ -18,7 +18,7 @@ export async function resetPassword(token: string, newPassword: string) {
   const reset = await prisma.passwordReset.findFirst({
     where: {
       token: tokenHash,
-      used: false,
+      usedAt: null,
       expiresAt: { gt: new Date() },
     },
     include: {
@@ -42,7 +42,7 @@ export async function resetPassword(token: string, newPassword: string) {
   // Mark token as used
   await prisma.passwordReset.update({
     where: { id: reset.id },
-    data: { used: true },
+    data: { usedAt: new Date() },
   });
 
   return { success: true };

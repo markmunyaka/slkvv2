@@ -188,20 +188,20 @@ export async function convertToDocx(fileBuffer: Buffer): Promise<Buffer> {
           properties: {},
           children: [
             new Paragraph({
-              text: 'PDF Document',
+              children: [
+                new TextRun({ text: 'PDF Document', bold: true, size: 32 }),
+              ],
               spacing: { before: 200, after: 200 },
-              size: 32,
-              bold: true,
             }),
             new Paragraph({
-              text: `Pages: ${data.numpages}`,
-              spacing: { after: 100 },
-              size: 22,
+              children: [
+                new TextRun({ text: `Converted at: ${new Date().toISOString()}`, size: 22 }),
+              ],
+              spacing: { after: 400 },
             }),
             new Paragraph({
               text: `Converted at: ${new Date().toISOString()}`,
               spacing: { after: 400 },
-              size: 22,
             }),
             ...paragraphs,
           ],
@@ -254,10 +254,7 @@ export async function convertToPptx(fileBuffer: Buffer): Promise<Buffer> {
     const data = await pdfParse(fileBuffer);
     const prs = new PptxGenJS();
 
-    prs.defineLayout({
-      name: 'LAYOUT1',
-      master: 'MASTER1',
-    });
+
 
     // Title slide
     const titleSlide = prs.addSlide();
@@ -312,7 +309,7 @@ export async function convertToPptx(fileBuffer: Buffer): Promise<Buffer> {
       });
     }
 
-    const buffer = await prs.writeBuffer();
+    const buffer = await prs.write({ outputType: 'nodebuffer' });
     return buffer as Buffer;
   } catch (error: any) {
     throw new Error(`Failed to convert PDF to PPTX: ${error.message}`);

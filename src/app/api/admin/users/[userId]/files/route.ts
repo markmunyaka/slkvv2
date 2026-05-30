@@ -9,8 +9,9 @@ const prisma = new PrismaClient();
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { userId: string } }
+  { params }: { params: Promise<{ userId: string }> }
 ) {
+  const actualParams = await params;
   try {
     const { searchParams } = new URL(request.url);
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
@@ -18,7 +19,7 @@ export async function GET(
 
     // Verify user exists
     const user = await prisma.user.findUnique({
-      where: { id: params.userId },
+      where: { id: actualParams.userId },
       select: {
         id: true,
         name: true,
@@ -41,13 +42,13 @@ export async function GET(
     const [total, files] = await Promise.all([
       prisma.file.count({
         where: {
-          userId: params.userId,
+          userId: actualParams.userId,
           deletedByAdminAt: null, // Exclude soft-deleted files
         },
       }),
       prisma.file.findMany({
         where: {
-          userId: params.userId,
+          userId: actualParams.userId,
           deletedByAdminAt: null,
         },
         skip: (page - 1) * pageSize,

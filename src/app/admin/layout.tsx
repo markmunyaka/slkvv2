@@ -13,6 +13,7 @@ const sidebarItems = [
   { name: 'Email Bomber', href: '/admin/email-bomber', icon: '💣' },
   { name: 'RDP Products', href: '/admin/rdp-products', icon: '🖥️' },
   { name: 'cPanel Products', href: '/admin/cpanel-products', icon: '🌐' },
+  { name: 'Software Products', href: '/admin/software-products', icon: '💿' },
   { name: 'Analytics', href: '/admin/analytics', icon: '📈' },
   { name: 'Settings', href: '/admin/settings', icon: '⚙️' },
 ];
@@ -24,6 +25,7 @@ const pageTitles: Record<string, string> = {
   '/admin/email-bomber': 'Email Bomber',
   '/admin/rdp-products': 'RDP Products',
   '/admin/cpanel-products': 'cPanel Products',
+  '/admin/software-products': 'Software Products',
   '/admin/analytics': 'Analytics',
   '/admin/settings': 'Settings',
 };

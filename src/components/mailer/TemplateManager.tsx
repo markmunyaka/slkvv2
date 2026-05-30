@@ -114,8 +114,8 @@ export default function TemplateManager() {
               <TemplateList
                 templates={templates}
                 selectedId={selectedTemplate?.id}
-                onSelect={setSelectedTemplate}
-                onEdit={handleEditTemplate}
+                onSelect={(t) => setSelectedTemplate(t as any)}
+                onEdit={(t) => handleEditTemplate(t as any)}
                 onDelete={handleDeleteTemplate}
               />
             )}

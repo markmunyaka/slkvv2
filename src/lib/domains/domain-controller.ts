@@ -156,4 +156,104 @@ export class DomainController {
       };
     }
   }
+
+  /**
+   * Get domain registration status (polling endpoint)
+   */
+  async getRegistrationStatus(
+    registrationId: string,
+    requestId?: string,
+  ): Promise<DomainPurchaseResponse> {
+    requestId = requestId || generateRequestId();
+
+    try {
+      if (!registrationId) {
+        return {
+          status: 'error',
+          data: {
+            registrationId: '',
+            domain: '',
+            status: 'error' as const,
+            workspaceId: '',
+          },
+          error: {
+            code: 'INVALID_REQUEST',
+            message: 'registrationId is required',
+          },
+          timestamp: new Date().toISOString(),
+          requestId,
+        };
+      }
+
+      // Query the domain service for registration status
+      const result = await retryWithBackoff(
+        () => this.domainService.getRegistrationStatus(registrationId),
+        3,
+        1000,
+        10000,
+      );
+
+      // Map domain service result to API response
+      let responseStatus: 'pending_registration' | 'registered' | 'provisioning' | 'active' | 'error';
+      switch (result.status) {
+        case 'failed':
+          responseStatus = 'error';
+          break;
+        case 'registered':
+          responseStatus = 'registered';
+          break;
+        case 'processing':
+          responseStatus = 'pending_registration';
+          break;
+        default:
+          responseStatus = 'pending_registration';
+      }
+
+      return {
+        status: responseStatus === 'error' ? 'error' : 'success',
+        data: {
+          registrationId,
+          domain: result.domain,
+          status: responseStatus,
+          expirationDate: result.expirationDate,
+          workspaceId: result.domain, // Fallback: use domain name as identifier
+          estimatedActivationTime:
+            responseStatus !== 'pending_registration'
+              ? undefined
+              : '15-30 minutes',
+          nextCheckTimestamp: new Date(Date.now() + 2 * 60000).toISOString(),
+        },
+        error:
+          responseStatus === 'error' && result.error
+            ? {
+                code: 'REGISTRATION_FAILED',
+                message: result.error,
+              }
+            : undefined,
+        timestamp: new Date().toISOString(),
+        requestId,
+      };
+    } catch (error) {
+      this.errorHandler.logError(error, {
+        operation: 'getRegistrationStatus',
+        requestId,
+      });
+
+      return {
+        status: 'error',
+        data: {
+          registrationId,
+          domain: '',
+          status: 'error' as const,
+          workspaceId: '',
+        },
+        error: {
+          code: 'UNKNOWN_ERROR',
+          message: error instanceof Error ? error.message : 'Failed to get registration status',
+        },
+        timestamp: new Date().toISOString(),
+        requestId,
+      };
+    }
+  }
 }

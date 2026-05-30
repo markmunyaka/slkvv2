@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
             to: recipient.email,
             subject: campaign.template.subject,
             html: campaign.template.htmlContent,
-            text: campaign.template.textContent,
+            text: campaign.template.textContent ?? undefined,
             from: campaign.senderEmail,
             customData: recipient.customData ? JSON.parse(recipient.customData) : {},
           });

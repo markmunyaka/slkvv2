@@ -20,10 +20,12 @@ interface RdpProduct {
   createdAt: string;
 }
 
+type PriceUnit = 'month' | 'week' | 'day';
+
 const defaultProduct = {
   name: '', specs: '', ram: '', storage: '', cpu: '', bandwidth: '',
   os: ['Windows 10', 'Windows Server 2019', 'Windows 11'],
-  location: '🇺🇸 USA · New York', price: 0, priceUnit: 'month' as const,
+  location: '🇺🇸 USA · New York', price: 0, priceUnit: 'month' as PriceUnit,
   stock: 0, isActive: true, features: ['Full Admin Access (RDP)'],
 };
 
@@ -54,7 +56,7 @@ export default function RdpProductsPage() {
     setForm({
       name: p.name, specs: p.specs, ram: p.ram, storage: p.storage,
       cpu: p.cpu, bandwidth: p.bandwidth, os: p.os, location: p.location,
-      price: p.price, priceUnit: p.priceUnit, stock: p.stock, isActive: p.isActive,
+      price: p.price, priceUnit: p.priceUnit as PriceUnit, stock: p.stock, isActive: p.isActive,
       features: p.features,
     });
     setEditingId(p.id);
@@ -102,10 +104,8 @@ export default function RdpProductsPage() {
         </button>
       </div>
 
-      {/* Error */}
       {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-400">{error}</div>}
 
-      {/* Form Modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <div className="glass-lg rounded-2xl border border-white/10 p-6 w-full max-w-2xl mx-4 max-h-[85vh] overflow-y-auto">
@@ -149,7 +149,7 @@ export default function RdpProductsPage() {
                 </div>
                 <div>
                   <label className="block text-xs text-foreground-secondary mb-1">Price Unit</label>
-                  <select value={form.priceUnit} onChange={(e) => setForm({ ...form, priceUnit: e.target.value })} className="w-full py-2 px-3 text-sm rounded-lg border border-white/10 bg-white/5 text-white focus:border-accent-gold focus:outline-none">
+                  <select value={form.priceUnit} onChange={(e) => setForm({ ...form, priceUnit: e.target.value as PriceUnit })} className="w-full py-2 px-3 text-sm rounded-lg border border-white/10 bg-white/5 text-white focus:border-accent-gold focus:outline-none">
                     <option value="month">Per Month</option>
                     <option value="week">Per Week</option>
                     <option value="day">Per Day</option>
@@ -161,19 +161,16 @@ export default function RdpProductsPage() {
                 </div>
               </div>
 
-              {/* OS as comma-separated */}
               <div>
                 <label className="block text-xs text-foreground-secondary mb-1">Operating Systems (comma-separated)</label>
                 <input value={form.os.join(', ')} onChange={(e) => setForm({ ...form, os: e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean) })} className="w-full py-2 px-3 text-sm rounded-lg border border-white/10 bg-white/5 text-white focus:border-accent-gold focus:outline-none" />
               </div>
 
-              {/* Features as comma-separated */}
               <div>
                 <label className="block text-xs text-foreground-secondary mb-1">Features (comma-separated)</label>
                 <textarea value={form.features.join('\n')} onChange={(e) => setForm({ ...form, features: e.target.value.split('\n').map((s: string) => s.trim()).filter(Boolean) })} rows={4} className="w-full py-2 px-3 text-sm rounded-lg border border-white/10 bg-white/5 text-white focus:border-accent-gold focus:outline-none" />
               </div>
 
-              {/* Active toggle */}
               <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="accent-accent-gold" />
                 <span className="text-sm text-foreground-secondary">Active (visible in store)</span>
@@ -190,7 +187,6 @@ export default function RdpProductsPage() {
         </div>
       )}
 
-      {/* Product List */}
       {loading ? (
         <div className="glass-lg rounded-xl p-8 text-center"><p className="text-foreground-secondary">Loading...</p></div>
       ) : products.length === 0 ? (

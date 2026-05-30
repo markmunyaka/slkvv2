@@ -20,7 +20,7 @@ export default function VoiceCommandButton() {
   // Browser SpeechRecognition support detection
   const SpeechRecognition =
     (typeof window !== 'undefined' &&
-      (window.SpeechRecognition || (window as any).webkitSpeechRecognition)) ||
+      ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) ||
     null;
 
   const startListening = () => {
@@ -35,11 +35,11 @@ export default function VoiceCommandButton() {
 
     recognizer.onstart = () => setListening(true);
     recognizer.onend = () => setListening(false);
-    recognizer.onerror = (e) => {
-      console.error('SpeechRecognition error', e);
+    recognizer.onerror = (_e: Event) => {
+      console.error('SpeechRecognition error');
       setListening(false);
     };
-    recognizer.onresult = (event: SpeechRecognitionEvent) => {
+    recognizer.onresult = (event: any) => {
       const spoken = event.results[0][0].transcript.trim();
       setTranscript(spoken);
     };

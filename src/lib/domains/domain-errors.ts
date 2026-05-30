@@ -287,7 +287,7 @@ export async function retryWithBackoff<T>(
  * Create API response wrapper
  */
 export function createApiResponse<T>(
-  status: 'success' | 'error',
+  status: 'success' | 'error' | 'processing',
   data?: T,
   error?: Record<string, unknown>,
   requestId?: string,
@@ -298,7 +298,7 @@ export function createApiResponse<T>(
     requestId: requestId || generateRequestId(),
   };
 
-  if (status === 'success' && data !== undefined) {
+  if (status !== 'error' && data !== undefined) {
     response.data = data;
   }
 

@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 
 export const GET = async (request: NextRequest) => {
   try {
-    const fileId = request.url.pathname.split('/')[2] || '';
+    const url = new URL(request.url);
+    const fileId = url.pathname.split('/')[2] || '';
     if (!fileId) {
       return NextResponse.json({ error: 'Missing file ID' }, { status: 400 });
     }

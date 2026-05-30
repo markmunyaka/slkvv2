@@ -16,7 +16,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Search, Zap, Globe, TrendingUp, X, Loader2, CheckCircle2, XCircle } from 'lucide-react';
-import { useDomainSearch } from '../../hooks-useDomainSearch';
+import { useDomainSearch } from '@/hooks/useDomainSearch';
 
 // ===========================================================================
 // TYPE DEFINITIONS
@@ -51,7 +51,7 @@ export const DomainSearch: React.FC<DomainSearchProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const debounceTimerRef = useRef<NodeJS.Timeout>();
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const [selectedDomain, setSelectedDomain] = useState<DomainResult | null>(null);
   const [showResults, setShowResults] = useState(false);
 
@@ -104,7 +104,7 @@ export const DomainSearch: React.FC<DomainSearchProps> = ({
         onChange={setQuery}
         onClear={handleClear}
         isLoading={isLoading}
-        hasResults={showResults && data?.results.length > 0}
+        hasResults={showResults && (data?.results?.length ?? 0) > 0}
       />
 
       {/* Results Section */}

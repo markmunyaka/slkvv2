@@ -98,7 +98,7 @@ export default function SettingsPage() {
               </div>
               <div>
                 <label className="block text-foreground-secondary text-sm mb-1">Account Created</label>
-                <p className="text-white">{user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}</p>
+                <p className="text-white">N/A</p>
               </div>
             </div>
           </div>

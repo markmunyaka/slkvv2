@@ -28,7 +28,6 @@ interface Campaign {
   recipientList?: {
     id: string;
     name: string;
-    totalCount: number;
   };
 }
 
@@ -48,7 +47,7 @@ export default function CampaignManager() {
       const response = await fetch('/api/mailer/campaigns');
       if (response.ok) {
         const data = await response.json();
-        setCampaigns(data);
+        setCampaigns(data as Campaign[]);
       }
     } catch (error) {
       console.error('Failed to fetch campaigns:', error);
@@ -117,7 +116,7 @@ export default function CampaignManager() {
               <CampaignList
                 campaigns={campaigns}
                 selectedId={selectedCampaign?.id}
-                onSelect={setSelectedCampaign}
+                onSelect={(c) => setSelectedCampaign(c as unknown as Campaign)}
               />
             )}
           </div>
@@ -133,7 +132,7 @@ export default function CampaignManager() {
           />
         ) : selectedCampaign ? (
           <CampaignDetails
-            campaign={selectedCampaign}
+            campaign={selectedCampaign as any}
             onSend={() => handleSendCampaign(selectedCampaign.id)}
           />
         ) : (

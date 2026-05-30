@@ -3,12 +3,13 @@ import { generateRequestId, createApiResponse } from '@/lib/domains/domain-error
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { registrationId: string } },
+  { params }: { params: Promise<{ registrationId: string }> },
 ) {
+  const actualParams = await params;
   const requestId = generateRequestId();
 
   try {
-    const { registrationId } = params;
+    const { registrationId } = actualParams;
 
     if (!registrationId) {
       return NextResponse.json(

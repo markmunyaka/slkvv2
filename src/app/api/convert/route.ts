@@ -96,7 +96,7 @@ export async function POST(request: Request) {
       headers.set('Content-Type', result.mimeType);
       headers.set('Content-Disposition', `attachment; filename="${fileName}"`);
 
-      return new NextResponse(result.content, {
+      return new NextResponse(new Uint8Array(result.content), {
         status: 200,
         headers,
       });
@@ -108,7 +108,6 @@ export async function POST(request: Request) {
       content: result.content,
       fileName,
       mimeType: result.mimeType,
-      creditsRemaining: creditsData.credits - 1,
     });
   } catch (err: any) {
     console.error('Convert API error:', err);

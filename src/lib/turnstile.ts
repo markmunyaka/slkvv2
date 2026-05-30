@@ -1,4 +1,3 @@
-import { fetch } from 'node-fetch'; // Ensure fetch is available
 
 export async function verifyCaptchaToken(token: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET;
